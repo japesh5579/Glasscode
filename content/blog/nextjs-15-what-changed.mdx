@@ -1,0 +1,36 @@
+﻿---
+title: "Next.js 15 Changed How We Build — Here's Our New Stack"
+date: "2026-03-12"
+description: "Server Actions, Partial Prerendering, and the end of useEffect soup. Our updated GlassCode production setup for 2026."
+tags: ["Next.js", "React", "TypeScript"]
+readTime: "5 min read"
+cover: "https://images.unsplash.com/photo-1667372393119-3d4c48d07fc9?w=700&q=80"
+---
+
+## Why We Rebuilt Our Stack
+
+Every 18 months, the JavaScript ecosystem forces you to rethink everything. Next.js 15 was one of those moments. After migrating GlassCode own site and three client projects to Next.js 15, here is what actually changed.
+
+## The Big Wins
+
+Server Actions are now production-ready. We used to write a separate API route for every form submission. Now we do not. Server Actions cut our API boilerplate by 60% on data mutation endpoints.
+
+Partial Prerendering changed everything. PPR lets you statically render the shell of a page and stream dynamic content into it. The result: pages that feel instant even when fetching live data.
+
+React 19 use() hook and Next.js 15 enhanced server components mean we write dramatically less client-side JavaScript. Our rule at GlassCode is now: if it does not need interactivity, it is a server component.
+
+## Our 2026 GlassCode Stack
+
+- Framework: Next.js 15 App Router
+- Styling: Tailwind CSS v4
+- UI: shadcn/ui
+- Database: PostgreSQL with Drizzle ORM
+- Auth: Better Auth
+- AI: Vercel AI SDK with Groq
+- Deploy: Vercel
+
+## The Bottom Line
+
+Next.js 15 is not a big-bang rewrite — it is a quiet evolution that rewards teams who adopt incrementally. Start with Server Actions on your next form. Add PPR to your most-visited page. You will wonder how you shipped without them.
+
+Building something new? GlassCode builds on this stack every day — reach out via the contact section.
