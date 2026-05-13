@@ -4,3 +4,4 @@ out/
 dist/
 .env
 tsconfig.tsbuildinfo
+.env.local
