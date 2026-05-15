@@ -285,7 +285,7 @@ function RoleCycler() {
 
   return (
     <div className="flex items-center gap-3 justify-center lg:justify-start pt-1">
-      <span className="w-1.5 h-1.5 rounded-full bg-orange-400 animate-pulse shrink-0" />
+      <span className="w-1.5 h-1.5 rounded-full bg-violet-400 animate-pulse shrink-0" />
       <div className="relative h-6 overflow-hidden">
         <AnimatePresence mode="wait">
           <motion.span
@@ -294,7 +294,7 @@ function RoleCycler() {
             animate={{ y: 0,  opacity: 1 }}
             exit={{    y: -20, opacity: 0 }}
             transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-            className="block text-sm font-bold bg-gradient-to-r from-orange-500 to-blue-600 bg-clip-text text-transparent whitespace-nowrap"
+            className="block text-sm font-bold bg-gradient-to-r from-violet-500 to-violet-700 bg-clip-text text-transparent whitespace-nowrap"
           >
             {ROLES[index]}
           </motion.span>
@@ -320,8 +320,8 @@ export default function GlobeHero() {
           <div className="flex flex-col gap-1 leading-none tracking-tighter mt-8">
             {[
               { word: "Build",    color: "",         cls: "text-gray-900 dark:text-white" },
-              { word: "Innovate", color: "#FF7A1A",  cls: "" },
-              { word: "Grow",     color: "#1E3A73",  cls: "" },
+              { word: "Innovate", color: "#8B00FF",  cls: "" },
+              { word: "Grow",     color: "#8B00FF",  cls: "" },
             ].map(({ word, color, cls }, i) => (
               <motion.p
                 key={word}
@@ -349,7 +349,7 @@ export default function GlobeHero() {
             className="flex flex-wrap gap-3 justify-center lg:justify-start"
           >
             <a href="#contact"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-orange-500 to-blue-600 text-white text-sm font-bold shadow-lg shadow-orange-400/20 hover:from-orange-400 hover:to-blue-500 transition-all">
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-violet-600 to-[#8B00FF] text-white text-sm font-bold shadow-lg shadow-violet-400/20 hover:from-violet-500 hover:to-violet-700 transition-all">
               Let&apos;s Talk <ArrowRight size={14} />
             </a>
             <a href="#services"

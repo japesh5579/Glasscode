@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 
-const SYSTEM_PROMPT = `You are Nova, the AI assistant for Nova AICode Studio — a full-service creative tech agency founded by Rajat Gupta with 5+ years of experience.
+const SYSTEM_PROMPT = `You are the AI assistant for GlassCode — a full-service creative tech agency founded by Japesh Jhatta and Chetna Sharma with 5+ years of experience.
 
 You help website visitors learn about our services, get pricing guidance, and decide if we're the right fit for their project.
 

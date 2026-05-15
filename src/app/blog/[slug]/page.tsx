@@ -18,7 +18,7 @@ export async function generateMetadata({
   const post = getPost(slug)
   if (!post) return {}
   return {
-    title: `${post.title} — Nova AICode Studio`,
+    title: `${post.title} — GlassCode`,
     description: post.description,
     openGraph: { images: [post.cover] },
   }
@@ -86,16 +86,16 @@ export default async function PostPage({
 
         {/* Author footer */}
         <div className="mt-16 pt-8 border-t border-gray-100 flex items-center gap-4">
-          <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[#1E3A73] to-[#FF7A1A] flex items-center justify-center text-white font-black text-lg shrink-0">
+          <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[#8B00FF] to-[#8B00FF] flex items-center justify-center text-white font-black text-lg shrink-0">
             R
           </div>
           <div>
-            <p className="font-bold text-gray-900 text-sm">Rajat Gupta</p>
+            <p className="font-bold text-gray-900 text-sm">Japesh Jhatta</p>
             <p className="text-xs text-gray-400">Full-Stack Developer · AI Integration · Creative Tech</p>
           </div>
           <Link
             href="/blog"
-            className="ml-auto text-xs font-bold text-[#1E3A73] hover:text-[#FF7A1A] transition-colors whitespace-nowrap"
+            className="ml-auto text-xs font-bold text-[#8B00FF] hover:text-[#8B00FF] transition-colors whitespace-nowrap"
           >
             ← More posts
           </Link>

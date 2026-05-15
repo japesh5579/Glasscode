@@ -89,8 +89,8 @@ export default function PricingSection({
 
         {/* Header */}
         <div className="flex flex-col items-center gap-3 text-center mb-12">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#FF7A1A]/10 border border-[#FF7A1A]/30 text-[#FF7A1A] text-[10px] font-bold tracking-[0.18em] uppercase mb-2">
-            <span className="w-1 h-1 rounded-full bg-[#FF7A1A] animate-pulse" />
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#8B00FF]/10 border border-[#8B00FF]/30 text-[#8B00FF] text-[10px] font-bold tracking-[0.18em] uppercase mb-2">
+            <span className="w-1 h-1 rounded-full bg-[#8B00FF] animate-pulse" />
             Pricing
           </div>
           <h2 className="text-4xl md:text-5xl font-black text-gray-900 dark:text-gray-100 leading-tight">{heading}</h2>
@@ -107,14 +107,14 @@ export default function PricingSection({
                 <TabsTrigger
                   value="monthly"
                   className="rounded-lg text-[11px] font-bold tracking-wide text-gray-500 dark:text-gray-400 py-2
-                    data-[state=active]:bg-[#FF7A1A] data-[state=active]:text-white data-[state=active]:shadow-lg data-[state=active]:shadow-[#FF7A1A]/20"
+                    data-[state=active]:bg-[#8B00FF] data-[state=active]:text-white data-[state=active]:shadow-lg data-[state=active]:shadow-[#8B00FF]/20"
                 >
                   Monthly
                 </TabsTrigger>
                 <TabsTrigger
                   value="yearly"
                   className="rounded-lg text-[11px] font-bold tracking-wide text-gray-500 dark:text-gray-400 py-2 flex items-center gap-1.5
-                    data-[state=active]:bg-[#FF7A1A] data-[state=active]:text-white data-[state=active]:shadow-lg data-[state=active]:shadow-[#FF7A1A]/20"
+                    data-[state=active]:bg-[#8B00FF] data-[state=active]:text-white data-[state=active]:shadow-lg data-[state=active]:shadow-[#8B00FF]/20"
                 >
                   Yearly
                   <span className="rounded-full bg-emerald-500/20 px-1.5 py-0.5 text-[8px] text-emerald-400 font-black leading-none">
@@ -154,7 +154,7 @@ function PricingCard({
       className={cn(
         "flex flex-col rounded-2xl border p-7 text-left transition-all duration-300",
         plan.featured
-          ? "border-[#FF7A1A]/30 bg-white dark:bg-gray-800 shadow-2xl shadow-[#FF7A1A]/10 ring-1 ring-[#FF7A1A]/10 scale-[1.02]"
+          ? "border-[#8B00FF]/30 bg-white dark:bg-gray-800 shadow-2xl shadow-[#8B00FF]/10 ring-1 ring-[#8B00FF]/10 scale-[1.02]"
           : "border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800/60 hover:border-gray-300 dark:hover:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-800"
       )}
       aria-label={`${plan.title} plan`}
@@ -166,14 +166,14 @@ function PricingCard({
           className={cn(
             "text-[10px] font-bold tracking-wider border-0 px-2.5",
             plan.featured
-              ? "bg-[#FF7A1A] text-white"
+              ? "bg-[#8B00FF] text-white"
               : "bg-gray-100 dark:bg-gray-700 text-gray-500 dark:text-gray-400"
           )}
         >
           {plan.title}
         </Badge>
         {plan.featured && (
-          <span className="rounded-full bg-[#FF7A1A]/10 border border-[#FF7A1A]/30 px-2 py-0.5 text-[9px] font-bold text-[#FF7A1A] uppercase tracking-widest">
+          <span className="rounded-full bg-[#8B00FF]/10 border border-[#8B00FF]/30 px-2 py-0.5 text-[9px] font-bold text-[#8B00FF] uppercase tracking-widest">
             Most Popular
           </span>
         )}
@@ -198,7 +198,7 @@ function PricingCard({
       <ul className="space-y-3 flex-1">
         {plan.features.map(feature => (
           <li key={feature} className="flex items-start gap-2.5">
-            <CircleCheck className="h-4 w-4 text-[#FF7A1A] shrink-0 mt-0.5" aria-hidden />
+            <CircleCheck className="h-4 w-4 text-[#8B00FF] shrink-0 mt-0.5" aria-hidden />
             <span className="text-sm text-gray-600 dark:text-gray-400 leading-snug">{feature}</span>
           </li>
         ))}
@@ -212,7 +212,7 @@ function PricingCard({
             className={cn(
               "w-full font-bold h-10 rounded-xl transition-all text-sm",
               plan.featured
-                ? "bg-[#FF7A1A] hover:bg-[#FF7A1A]/90 text-white border-0 shadow-lg shadow-[#FF7A1A]/20"
+                ? "bg-[#8B00FF] hover:bg-[#8B00FF]/90 text-white border-0 shadow-lg shadow-[#8B00FF]/20"
                 : "bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-gray-600 hover:border-gray-300 dark:hover:border-gray-500"
             )}
           >

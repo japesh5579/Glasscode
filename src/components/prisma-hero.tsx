@@ -113,7 +113,7 @@ const PrismaHero = () => {
                 className="font-medium leading-[0.85] tracking-[-0.07em] text-[10vw] sm:text-[9vw] md:text-[7vw] lg:text-[6vw] xl:text-[5.5vw] 2xl:text-[5vw]"
                 style={{ color: "#E1E0CC" }}
               >
-                <WordsPullUp text="Nova AI Code Studio" showAsterisk />
+                <WordsPullUp text="GlassCode" showAsterisk />
               </h1>
             </div>
 
@@ -125,7 +125,7 @@ const PrismaHero = () => {
                 className="text-2xl sm:text-3xl font-semibold tracking-wide"
                 style={{ color: "#E1E0CC" }}
               >
-                Rajat Gupta
+                Japesh Jhatta
               </motion.p>
             </div>
           </div>

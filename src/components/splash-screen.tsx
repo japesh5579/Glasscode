@@ -91,10 +91,7 @@ export default function SplashScreen() {
           className="font-semibold tracking-tight leading-none whitespace-nowrap"
           style={{ fontSize: "clamp(3rem, 9vw, 7rem)" }}
         >
-          <span style={{ color: "#1E3A73" }}>Nova </span>
-          <span style={{ color: "#FF7A1A" }}>AI</span>
-          <span style={{ color: "#1E3A73" }}>Code </span>
-          <span style={{ color: "#1E3A73" }}>Studio</span>
+          <span style={{ color: "#8B00FF" }}>GlassCode</span>
         </h1>
 
         {/* Tagline — absolute so it doesn't inflate the container's measured height */}

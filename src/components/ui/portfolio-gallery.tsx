@@ -23,108 +23,84 @@ interface Project {
 
 const PROJECTS: Project[] = [
   {
-    id: 1,
-    title: "LegalNews SkipEngine Scraper",
-    category: "AI Projects",
-    description: "Advanced web scraping engine to extract and process legal news content with sophisticated skip patterns and data validation.",
-    longDesc: "Advanced web scraping engine designed to intelligently extract and process legal news content from multiple sources. Built with Python, BeautifulSoup, Scrapy, and Selenium — featuring sophisticated skip patterns, deduplication logic, and a multi-source data validation pipeline. Development time: 6 weeks.",
-    tags: ["Python", "BeautifulSoup", "Scrapy", "Selenium"],
-    image: "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=700&q=80",
-    accent: "from-blue-500/10 to-violet-500/5",
-    dot: "bg-blue-400",
-    github: "#",
-  },
-  {
-    id: 2,
-    title: "Grand Rapids Realty Chatbot",
-    category: "AI Projects",
-    description: "AI-powered real estate conversational agent with NLP and property recommendation algorithms.",
-    longDesc: "AI-powered conversational agent for real estate inquiries featuring natural language processing and property recommendation algorithms for enhanced customer experience. Integrates DialogFlow for NLP, TensorFlow for recommendation models, and a Flask backend API. Development time: 8 weeks.",
-    tags: ["Python", "NLP", "TensorFlow", "Flask", "DialogFlow"],
-    image: "https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=700&q=80",
-    accent: "from-emerald-500/10 to-cyan-500/5",
-    dot: "bg-emerald-400",
-    github: "#",
-  },
-  {
-    id: 3,
-    title: "AI Video & Audio Processing Suite",
-    category: "AI Projects",
-    description: "Deep learning multimedia platform for automated video analysis, speech recognition, and audio enhancement.",
-    longDesc: "Cutting-edge multimedia processing platform leveraging deep learning for automated video analysis, speech recognition, and audio enhancement with real-time capabilities. Built with Python, OpenCV, FFmpeg, PyTorch, and MoviePy. Supports batch processing and live streaming pipelines. Development time: 10 weeks.",
-    tags: ["Python", "OpenCV", "FFmpeg", "PyTorch", "MoviePy"],
-    image: "https://images.unsplash.com/photo-1574375927938-d5a98e8ffe85?w=700&q=80",
-    accent: "from-pink-500/10 to-violet-500/5",
-    dot: "bg-pink-400",
-    github: "#",
-  },
-  {
-    id: 4,
-    title: "MyContactBoss CRM — Proqly",
+    id: 11,
+    title: "MediRush",
     category: "Web Apps",
-    description: "Full-stack CRM with advanced contact management, lead tracking, and automated workflow capabilities.",
-    longDesc: "Comprehensive Customer Relationship Management system built for Proqly (Jan 2024 – Jun 2025). Features secure authentication, automated lead management, contact tracking, and RESTful APIs. Built with Vue.js, Django, and PostgreSQL — database query optimisation delivered 40% faster load times.",
-    tags: ["Vue.js", "Django", "PostgreSQL", "Python", "JavaScript"],
-    image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=700&q=80",
-    accent: "from-cyan-500/10 to-blue-500/5",
-    dot: "bg-cyan-400",
-    live: "#",
-    github: "#",
+    description: "Healthcare emergency platform connecting patients with medical services rapidly and efficiently.",
+    longDesc: "MediRush is a healthcare emergency platform built with TypeScript that connects patients with medical services in real time. Features include emergency request handling, service provider matching, live status tracking, and a responsive dashboard for healthcare professionals.",
+    tags: ["TypeScript", "React", "Node.js", "Tailwind CSS"],
+    image: "https://images.unsplash.com/photo-1559757175-5700dde675bc?w=700&q=80",
+    accent: "from-red-500/10 to-rose-500/5",
+    dot: "bg-red-400",
+    github: "https://github.com/japesh5579/MediRush1",
   },
   {
-    id: 5,
-    title: "Interactive Data Viz Dashboard",
+    id: 12,
+    title: "VentiCare",
     category: "Web Apps",
-    description: "Fully responsive analytics dashboard with dynamic charts, real-time filtering, and interactive data exploration.",
-    longDesc: "Fully responsive analytics dashboard providing comprehensive insights from massive datasets with dynamic charts, real-time filtering, and interactive data exploration. Built with React, Flask, MongoDB, D3.js, and Chart.js. Handles millions of data points with smooth 60fps interactions. Development time: 5 weeks.",
-    tags: ["React", "Flask", "MongoDB", "D3.js", "Chart.js"],
-    image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=700&q=80",
-    accent: "from-amber-500/10 to-orange-500/5",
+    description: "Smart ventilator care management system for healthcare providers with real-time patient monitoring.",
+    longDesc: "VentiCare is a TypeScript-based healthcare management system designed for ventilator care monitoring. Provides real-time patient data dashboards, alert systems, care logs, and reporting tools for ICU and respiratory care teams.",
+    tags: ["TypeScript", "React", "Healthcare", "Dashboard"],
+    image: "https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=700&q=80",
+    accent: "from-teal-500/10 to-cyan-500/5",
+    dot: "bg-teal-400",
+    github: "https://github.com/japesh5579/VentiCare",
+  },
+  {
+    id: 13,
+    title: "Nexus Hub",
+    category: "Web Apps",
+    description: "Centralised TypeScript platform hub with live deployment on Vercel for seamless project management.",
+    longDesc: "Nexus Hub is a centralised platform built with TypeScript that serves as a unified dashboard for managing projects, resources, and team collaboration. Deployed live on Vercel with optimised performance and a clean, modern interface.",
+    tags: ["TypeScript", "Next.js", "Vercel", "Tailwind CSS"],
+    image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=700&q=80",
+    accent: "from-indigo-500/10 to-violet-500/5",
+    dot: "bg-indigo-400",
+    live: "https://nexus-hub-new.vercel.app",
+    github: "https://github.com/japesh5579/Nexus_Hub_new",
+  },
+  {
+    id: 14,
+    title: "LMS Platform",
+    category: "Web Apps",
+    description: "Full-featured Learning Management System with course creation, progress tracking, and student dashboards.",
+    longDesc: "A comprehensive Learning Management System built with JavaScript featuring course creation tools, video lessons, quizzes, student progress tracking, instructor dashboards, and certificate generation. Designed for scalable online education delivery.",
+    tags: ["JavaScript", "Node.js", "React", "MongoDB"],
+    image: "https://images.unsplash.com/photo-1501504905252-473c47e087f8?w=700&q=80",
+    accent: "from-amber-500/10 to-yellow-500/5",
     dot: "bg-amber-400",
-    github: "#",
+    github: "https://github.com/japesh5579/LMS",
   },
   {
-    id: 6,
-    title: "FastAPI Enterprise Backend",
-    category: "Web Apps",
-    description: "High-performance RESTful API with advanced query optimisation, JWT auth, and scalable microservices architecture.",
-    longDesc: "High-performance RESTful API service with advanced query optimisation, secure JWT authentication, and scalable microservices architecture for enterprise applications. Built with FastAPI, PostgreSQL, Docker, and Redis for sub-10ms response times under heavy load. Development time: 4 weeks.",
-    tags: ["FastAPI", "PostgreSQL", "JWT", "Docker", "Redis"],
-    image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=700&q=80",
-    accent: "from-violet-500/10 to-blue-500/5",
+    id: 15,
+    title: "Project Drishti",
+    category: "AI Projects",
+    description: "Computer vision project enabling intelligent visual recognition and scene understanding.",
+    longDesc: "Project Drishti (meaning 'vision' in Sanskrit) is a computer vision application built with JavaScript that enables intelligent visual recognition, object detection, and scene understanding. Leverages modern ML models for real-time image analysis in the browser.",
+    tags: ["JavaScript", "Computer Vision", "TensorFlow.js", "Canvas API"],
+    image: "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=700&q=80",
+    accent: "from-violet-500/10 to-fuchsia-500/5",
     dot: "bg-violet-400",
-    github: "#",
+    github: "https://github.com/japesh5579/Project-Drishti",
   },
   {
-    id: 7,
-    title: "Ivanooo E-Commerce Platform",
-    category: "E-Commerce",
-    description: "Modern responsive e-commerce platform with product catalogue, cart, and seamless multi-payment checkout.",
-    longDesc: "Architected and developed a modern, responsive e-commerce platform for Ivanooo (Jan 2025 – Present) using Nuxt.js with advanced features including product catalogue with advanced filtering, shopping cart with persistent state, and seamless checkout. Achieved 95+ Lighthouse scores across all metrics.",
-    tags: ["Nuxt.js", "WordPress", "TypeScript", "Tailwind CSS", "Node.js"],
-    image: "https://images.unsplash.com/photo-1557821552-17105176677c?w=700&q=80",
-    accent: "from-rose-500/10 to-pink-500/5",
-    dot: "bg-rose-400",
-    live: "#",
-  },
-  {
-    id: 8,
-    title: "Gericht Restaurant Experience",
+    id: 20,
+    title: "OvenWhisk",
     category: "Creative",
-    description: "Elegant restaurant website with immersive UI/UX design and modern web technologies for premium dining.",
-    longDesc: "Elegant and sophisticated restaurant website featuring immersive UI/UX design, responsive layouts, and modern web technologies for a premium dining establishment. Built with React, TypeScript, SCSS, and Framer Motion — delivering smooth animations and a high-end brand experience. Development time: 3 weeks.",
-    tags: ["React", "TypeScript", "SCSS", "Framer Motion"],
-    image: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=700&q=80",
-    accent: "from-orange-500/10 to-amber-500/5",
-    dot: "bg-orange-400",
-    github: "#",
+    description: "Beautiful recipe and cooking platform with curated content, ingredient search, and step-by-step guides.",
+    longDesc: "OvenWhisk is a JavaScript-powered recipe and cooking platform featuring curated recipe collections, ingredient-based search, step-by-step cooking guides, and a clean, appetising UI. Designed to make home cooking enjoyable and approachable.",
+    tags: ["JavaScript", "React", "CSS", "API"],
+    image: "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=700&q=80",
+    accent: "from-rose-500/10 to-orange-500/5",
+    dot: "bg-rose-400",
+    github: "https://github.com/japesh5579/OvenWhisk-updated",
   },
 ];
 
 function SectionBadge({ children }: { children: React.ReactNode }) {
   return (
-    <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#FF7A1A]/10 border border-[#FF7A1A]/30 text-[#FF7A1A] text-[10px] font-bold tracking-[0.18em] uppercase mb-5">
-      <span className="w-1 h-1 rounded-full bg-[#FF7A1A] animate-pulse" />
+    <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#8B00FF]/10 border border-[#8B00FF]/30 text-[#8B00FF] text-[10px] font-bold tracking-[0.18em] uppercase mb-5">
+      <span className="w-1 h-1 rounded-full bg-[#8B00FF] animate-pulse" />
       {children}
     </div>
   );
@@ -156,7 +132,7 @@ export default function PortfolioGallery() {
                 onClick={() => setActive(cat)}
                 className={`px-4 py-1.5 rounded-full text-xs font-bold tracking-wide transition-all duration-200 border ${
                   active === cat
-                    ? "bg-[#1E3A73] border-[#1E3A73] text-white shadow-lg shadow-[#1E3A73]/20"
+                    ? "bg-[#8B00FF] border-[#8B00FF] text-white shadow-lg shadow-[#8B00FF]/20"
                     : "bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700 text-gray-500 dark:text-gray-400 hover:border-gray-300 dark:hover:border-gray-600 hover:text-gray-700 dark:hover:text-gray-200"
                 }`}
               >
@@ -246,7 +222,7 @@ export default function PortfolioGallery() {
               <div className="flex gap-3">
                 {selected.live && (
                   <a href={selected.live} target="_blank" rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#FF7A1A] hover:bg-[#FF7A1A]/90 text-white text-xs font-bold transition-colors shadow-lg shadow-[#FF7A1A]/20">
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#8B00FF] hover:bg-[#8B00FF]/90 text-white text-xs font-bold transition-colors shadow-lg shadow-[#8B00FF]/20">
                     <ExternalLink size={12} /> Live Preview
                   </a>
                 )}

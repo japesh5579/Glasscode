@@ -8,7 +8,7 @@ const testimonials = [
   {
     name: "Sarah Mitchell",
     role: "Founder, ShopCraft",
-    quote: "Rajat migrated our entire WooCommerce store to Shopify in under 3 weeks. Revenue tripled within 60 days. Absolutely exceptional work.",
+    quote: "Japesh migrated our entire WooCommerce store to Shopify in under 3 weeks. Revenue tripled within 60 days. Absolutely exceptional work.",
     stars: 5,
     accent: "from-emerald-500/10 to-cyan-500/5",
     dot: "bg-emerald-400",
@@ -16,7 +16,7 @@ const testimonials = [
   },
   {
     name: "James Thornton",
-    role: "CTO, Nova AI Dashboard",
+    role: "CTO, GlassCode",
     quote: "The LLM analytics platform he built handles 10k+ daily queries without a hitch. Clean code, great communication, delivered on time.",
     stars: 5,
     accent: "from-blue-500/10 to-cyan-500/5",
@@ -35,9 +35,9 @@ const testimonials = [
   {
     name: "David Laurent",
     role: "YouTube Creator",
-    quote: "0 to 50k subscribers in 8 months. The SEO strategy and thumbnail system Rajat built changed everything for my channel.",
+    quote: "0 to 50k subscribers in 8 months. The SEO strategy and thumbnail system Japesh built changed everything for my channel.",
     stars: 5,
-    accent: "from-red-500/10 to-orange-500/5",
+    accent: "from-violet-500/10 to-violet-500/5",
     dot: "bg-red-400",
     initials: "DL",
   },
@@ -55,8 +55,8 @@ const testimonials = [
     role: "Marketing Director, RankLaunch",
     quote: "3x organic traffic in four months. His Core Web Vitals work pushed us to a 98 PageSpeed score. Results speak for themselves.",
     stars: 5,
-    accent: "from-amber-500/10 to-orange-500/5",
-    dot: "bg-amber-400",
+    accent: "from-violet-500/10 to-violet-500/5",
+    dot: "bg-violet-400",
     initials: "AW",
   },
   {
@@ -81,8 +81,8 @@ const testimonials = [
 
 function SectionBadge({ children }: { children: React.ReactNode }) {
   return (
-    <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#FF7A1A]/10 border border-[#FF7A1A]/30 text-[#FF7A1A] text-[10px] font-bold tracking-[0.18em] uppercase mb-5">
-      <span className="w-1 h-1 rounded-full bg-[#FF7A1A] animate-pulse" />
+    <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#8B00FF]/10 border border-[#8B00FF]/30 text-[#8B00FF] text-[10px] font-bold tracking-[0.18em] uppercase mb-5">
+      <span className="w-1 h-1 rounded-full bg-[#8B00FF] animate-pulse" />
       {children}
     </div>
   );
@@ -114,7 +114,7 @@ export default function TestimonialsMarquee() {
 
         {/* Header */}
         <div className="mx-auto mb-14 flex max-w-3xl flex-col items-center px-6 text-center">
-          <div className="mb-5 flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-[#FF7A1A] to-[#1E3A73] shadow-lg shadow-[#1E3A73]/20">
+          <div className="mb-5 flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-[#8B00FF] to-[#1E3A73] shadow-lg shadow-[#1E3A73]/20">
             <Sparkles size={18} className="text-white" />
           </div>
           <SectionBadge>Testimonials</SectionBadge>
@@ -141,7 +141,7 @@ export default function TestimonialsMarquee() {
                 {/* Stars */}
                 <div className="flex gap-0.5">
                   {[...Array(t.stars)].map((_, i) => (
-                    <Star key={i} size={11} className="text-amber-400 fill-amber-400" />
+                    <Star key={i} size={11} className="text-violet-400 fill-violet-400" />
                   ))}
                 </div>
 

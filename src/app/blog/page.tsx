@@ -3,8 +3,8 @@ import Link from "next/link"
 import { ArrowLeft, Clock, ArrowRight } from "lucide-react"
 
 export const metadata = {
-  title: "Blog — Nova AICode Studio",
-  description: "Thoughts on full-stack development, AI integration, e-commerce, and digital strategy by Rajat Gupta.",
+  title: "Blog — GlassCode",
+  description: "Thoughts on full-stack development, AI integration, e-commerce, and digital strategy by Japesh Jhatta.",
 }
 
 export default function BlogPage() {
@@ -24,8 +24,8 @@ export default function BlogPage() {
 
         {/* Header */}
         <div className="mb-14">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#FF7A1A]/10 border border-[#FF7A1A]/30 text-[#FF7A1A] text-[10px] font-bold tracking-[0.18em] uppercase mb-5">
-            <span className="w-1 h-1 rounded-full bg-[#FF7A1A] animate-pulse" />
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#8B00FF]/10 border border-[#8B00FF]/30 text-[#8B00FF] text-[10px] font-bold tracking-[0.18em] uppercase mb-5">
+            <span className="w-1 h-1 rounded-full bg-[#8B00FF] animate-pulse" />
             Blog
           </div>
           <h1 className="text-4xl md:text-5xl font-black text-gray-900 mb-3 tracking-tight">
@@ -68,7 +68,7 @@ export default function BlogPage() {
                       ))}
                     </div>
                   </div>
-                  <div className="mt-6 inline-flex items-center gap-1.5 text-xs font-bold text-[#FF7A1A] group-hover:gap-3 transition-all">
+                  <div className="mt-6 inline-flex items-center gap-1.5 text-xs font-bold text-[#8B00FF] group-hover:gap-3 transition-all">
                     Read article <ArrowRight size={12} />
                   </div>
                 </div>

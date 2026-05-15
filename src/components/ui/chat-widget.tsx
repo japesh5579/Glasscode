@@ -77,13 +77,13 @@ export default function ChatWidget() {
               style={{ height: 480 }}
             >
               {/* Header */}
-              <div className="flex items-center gap-3 px-4 py-3 bg-gradient-to-r from-[#1E3A73] to-[#2a4fa0] shrink-0">
+              <div className="flex items-center gap-3 px-4 py-3 bg-gradient-to-r from-[#8B00FF] to-[#6600CC] shrink-0">
                 <div className="w-8 h-8 rounded-full bg-white/15 flex items-center justify-center">
                   <Bot size={16} className="text-white" />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <p className="text-white font-bold text-sm leading-none">Nova AI</p>
-                  <p className="text-white/60 text-[10px] mt-0.5">Nova AICode Studio · Online</p>
+                  <p className="text-white font-bold text-sm leading-none">GlassCode</p>
+                  <p className="text-white/60 text-[10px] mt-0.5">GlassCode · Online</p>
                 </div>
                 <button
                   onClick={() => setOpen(false)}
@@ -100,8 +100,8 @@ export default function ChatWidget() {
                     {/* Avatar */}
                     <div className={`w-6 h-6 rounded-full flex items-center justify-center shrink-0 ${
                       m.role === "assistant"
-                        ? "bg-gradient-to-br from-[#1E3A73] to-[#2a4fa0]"
-                        : "bg-gradient-to-br from-[#FF7A1A] to-[#e06010]"
+                        ? "bg-gradient-to-br from-[#8B00FF] to-[#6600CC]"
+                        : "bg-gradient-to-br from-[#BF5AF2] to-[#9900DD]"
                     }`}>
                       {m.role === "assistant"
                         ? <Bot size={12} className="text-white" />
@@ -111,7 +111,7 @@ export default function ChatWidget() {
                     <div className={`max-w-[75%] px-3.5 py-2.5 rounded-2xl text-[12.5px] leading-relaxed ${
                       m.role === "assistant"
                         ? "bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-200 rounded-bl-sm"
-                        : "bg-gradient-to-br from-[#FF7A1A] to-[#e06010] text-white rounded-br-sm"
+                        : "bg-gradient-to-br from-[#BF5AF2] to-[#9900DD] text-white rounded-br-sm"
                     }`}>
                       {m.content}
                     </div>
@@ -120,7 +120,7 @@ export default function ChatWidget() {
 
                 {loading && (
                   <div className="flex items-end gap-2">
-                    <div className="w-6 h-6 rounded-full bg-gradient-to-br from-[#1E3A73] to-[#2a4fa0] flex items-center justify-center shrink-0">
+                    <div className="w-6 h-6 rounded-full bg-gradient-to-br from-[#8B00FF] to-[#6600CC] flex items-center justify-center shrink-0">
                       <Bot size={12} className="text-white" />
                     </div>
                     <div className="bg-gray-100 dark:bg-gray-800 rounded-2xl rounded-bl-sm px-4 py-3">
@@ -147,12 +147,12 @@ export default function ChatWidget() {
                   <button
                     type="submit"
                     disabled={!input.trim() || loading}
-                    className="w-7 h-7 rounded-lg bg-gradient-to-br from-[#FF7A1A] to-[#e06010] flex items-center justify-center disabled:opacity-40 transition-opacity shrink-0"
+                    className="w-7 h-7 rounded-lg bg-gradient-to-br from-[#BF5AF2] to-[#9900DD] flex items-center justify-center disabled:opacity-40 transition-opacity shrink-0"
                   >
                     <Send size={12} className="text-white" />
                   </button>
                 </form>
-                <p className="text-center text-[9px] text-gray-300 dark:text-gray-600 mt-1.5">Powered by Gemini · Nova AICode Studio</p>
+                <p className="text-center text-[9px] text-gray-300 dark:text-gray-600 mt-1.5">Powered by Gemini · GlassCode</p>
               </div>
             </motion.div>
           )}
@@ -163,7 +163,7 @@ export default function ChatWidget() {
           onClick={() => setOpen(o => !o)}
           whileHover={{ scale: 1.08 }}
           whileTap={{ scale: 0.94 }}
-          className="w-14 h-14 rounded-full bg-gradient-to-br from-[#FF7A1A] to-[#1E3A73] shadow-xl shadow-[#FF7A1A]/30 flex items-center justify-center relative"
+          className="w-14 h-14 rounded-full bg-gradient-to-br from-[#BF5AF2] to-[#8B00FF] shadow-xl shadow-[#BF5AF2]/30 flex items-center justify-center relative"
         >
           <AnimatePresence mode="wait">
             {open ? (

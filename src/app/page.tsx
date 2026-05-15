@@ -64,8 +64,8 @@ function Typewriter({ words }: { words: string[] }) {
     return () => clearTimeout(t);
   }, [displayed, deleting, index, words]);
   return (
-    <span className="bg-gradient-to-r from-[#FF7A1A] to-[#1E3A73] bg-clip-text text-transparent">
-      {displayed}<span className="animate-pulse text-[#1E3A73]">|</span>
+    <span className="bg-gradient-to-r from-[#BF5AF2] to-[#8B00FF] bg-clip-text text-transparent">
+      {displayed}<span className="animate-pulse text-[#8B00FF]">|</span>
     </span>
   );
 }
@@ -73,8 +73,8 @@ function Typewriter({ words }: { words: string[] }) {
 // ─── Section badge ────────────────────────────────────────
 function SectionBadge({ children }: { children: React.ReactNode }) {
   return (
-    <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#FF7A1A]/10 border border-[#FF7A1A]/30 text-[#FF7A1A] text-[10px] font-bold tracking-[0.18em] uppercase mb-5">
-      <span className="w-1 h-1 rounded-full bg-[#FF7A1A] animate-pulse" />
+    <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#BF5AF2]/10 border border-[#BF5AF2]/30 text-[#BF5AF2] text-[10px] font-bold tracking-[0.18em] uppercase mb-5">
+      <span className="w-1 h-1 rounded-full bg-[#BF5AF2] animate-pulse" />
       {children}
     </div>
   );
@@ -90,11 +90,11 @@ function ServiceCard({ icon: Icon, title, description, tags, num }: {
       tiltLimit={8}
       scale={1.03}
       effect="gravitate"
-      className="group relative bg-white dark:bg-gray-800/60 border border-gray-200 dark:border-gray-700 rounded-2xl p-6 hover:border-[#1E3A73]/20 dark:hover:border-[#1E3A73]/40 hover:bg-blue-50 dark:hover:bg-blue-950/30 transition-colors duration-300 flex flex-col h-full"
+      className="group relative bg-white dark:bg-gray-800/60 border border-gray-200 dark:border-gray-700 rounded-2xl p-6 hover:border-[#8B00FF]/20 dark:hover:border-[#8B00FF]/40 hover:bg-violet-50 dark:hover:bg-violet-950/30 transition-colors duration-300 flex flex-col h-full"
     >
       <span className="absolute top-5 right-5 text-[10px] font-mono text-gray-300 group-hover:text-gray-400 transition-colors select-none">{num}</span>
-      <div className="w-10 h-10 rounded-xl bg-[#1E3A73]/10 border border-[#1E3A73]/20 flex items-center justify-center mb-4 group-hover:bg-[#1E3A73]/15 transition-colors shrink-0">
-        <Icon size={18} className="text-[#1E3A73]" />
+      <div className="w-10 h-10 rounded-xl bg-[#8B00FF]/10 border border-[#8B00FF]/20 flex items-center justify-center mb-4 group-hover:bg-[#8B00FF]/15 transition-colors shrink-0">
+        <Icon size={18} className="text-[#8B00FF]" />
       </div>
       <h3 className="font-bold text-gray-900 dark:text-gray-100 text-sm mb-2 leading-snug">{title}</h3>
       <p className="text-xs text-gray-600 dark:text-gray-400 leading-relaxed mb-4 flex-1">{description}</p>
@@ -123,7 +123,7 @@ function ContactForm() {
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
           access_key: process.env.NEXT_PUBLIC_WEB3FORMS_KEY,
-          subject: "New Enquiry — Nova AICode Studio",
+          subject: "New Enquiry — GlassCode",
           from_name: "Nova Portfolio",
           to: "japeshjhatta@gmail.com",
           name: form.name,
@@ -141,7 +141,7 @@ function ContactForm() {
       setSending(false);
     }
   };
-  const fieldCls = "bg-gray-50 dark:bg-gray-800 border-gray-200 dark:border-gray-700 text-gray-900 dark:text-gray-100 placeholder:text-gray-400 dark:placeholder:text-gray-500 focus-visible:ring-1 focus-visible:ring-[#1E3A73]/30 focus-visible:border-[#1E3A73]/40 rounded-xl h-11";
+  const fieldCls = "bg-gray-50 dark:bg-gray-800 border-gray-200 dark:border-gray-700 text-gray-900 dark:text-gray-100 placeholder:text-gray-400 dark:placeholder:text-gray-500 focus-visible:ring-1 focus-visible:ring-[#8B00FF]/30 focus-visible:border-[#8B00FF]/40 rounded-xl h-11";
   const labelCls = "text-[10px] font-bold tracking-[0.15em] uppercase text-gray-500 dark:text-gray-400";
   if (sent) return (
     <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }}
@@ -183,10 +183,10 @@ function ContactForm() {
         <Label htmlFor="cf-msg" className={labelCls}>Message</Label>
         <Textarea id="cf-msg" required placeholder="Tell me about your project…" value={form.message}
           onChange={e => setForm({ ...form, message: e.target.value })} rows={4}
-          className="bg-gray-50 dark:bg-gray-800 border-gray-200 dark:border-gray-700 text-gray-900 dark:text-gray-100 placeholder:text-gray-400 dark:placeholder:text-gray-500 focus-visible:ring-1 focus-visible:ring-[#1E3A73]/30 focus-visible:border-[#1E3A73]/40 rounded-xl resize-none" />
+          className="bg-gray-50 dark:bg-gray-800 border-gray-200 dark:border-gray-700 text-gray-900 dark:text-gray-100 placeholder:text-gray-400 dark:placeholder:text-gray-500 focus-visible:ring-1 focus-visible:ring-[#8B00FF]/30 focus-visible:border-[#8B00FF]/40 rounded-xl resize-none" />
       </div>
       <Button type="submit" disabled={sending}
-        className="w-full h-11 bg-gradient-to-r from-[#FF7A1A] to-[#1E3A73] hover:from-[#FF7A1A]/90 hover:to-[#1E3A73]/90 text-white border-0 font-bold rounded-xl shadow-lg shadow-[#1E3A73]/20 transition-all">
+        className="w-full h-11 bg-gradient-to-r from-[#BF5AF2] to-[#8B00FF] hover:from-[#BF5AF2]/90 hover:to-[#8B00FF]/90 text-white border-0 font-bold rounded-xl shadow-lg shadow-[#8B00FF]/20 transition-all">
         {sending
           ? <><motion.div animate={{ rotate: 360 }} transition={{ repeat: Infinity, duration: 0.8, ease: "linear" }}
               className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full mr-2" />Sending…</>
@@ -239,12 +239,12 @@ const BLOG_POSTS = [
 ]
 
 const STACK: { icon: LucideIcon; title: string; color: string; tech: string[] }[] = [
-  { icon: MonitorSmartphone, title: "Frontend",        color: "text-[#1E3A73]",   tech: ["React.js", "Next.js", "Vue.js", "Nuxt.js", "TypeScript", "Tailwind CSS", "Bootstrap"] },
+  { icon: MonitorSmartphone, title: "Frontend",        color: "text-[#8B00FF]",   tech: ["React.js", "Next.js", "Vue.js", "Nuxt.js", "TypeScript", "Tailwind CSS", "Bootstrap"] },
   { icon: Server,            title: "Backend",         color: "text-violet-400",  tech: ["Node.js", "Express.js", "Django", "Flask", "FastAPI", "REST API"] },
   { icon: Database,          title: "Databases",       color: "text-cyan-400",    tech: ["MongoDB", "PostgreSQL", "MySQL", "SQLite"] },
   { icon: Cloud,             title: "Tools & DevOps",  color: "text-emerald-400", tech: ["Docker", "Redis", "Git", "Postman", "Selenium", "Vercel"] },
   { icon: ShoppingBag,       title: "E-Commerce",      color: "text-pink-400",    tech: ["Shopify", "Liquid", "WordPress", "WooCommerce", "PHP"] },
-  { icon: Star,              title: "Ecosystem",       color: "text-amber-400",   tech: ["MERN Stack", "MEAN Stack", "Python", "CI/CD", "GraphQL"] },
+  { icon: Star,              title: "Ecosystem",       color: "text-violet-400",   tech: ["MERN Stack", "MEAN Stack", "Python", "CI/CD", "GraphQL"] },
 ];
 
 // ─── Page ─────────────────────────────────────────────────
@@ -275,10 +275,7 @@ export default function Portfolio() {
             id="nav-logo"
             className="font-semibold tracking-tight text-[28px] leading-none select-none mr-auto lg:ml-10"
           >
-            <span style={{ color: "#1E3A73" }}>Nova </span>
-            <span style={{ color: "#FF7A1A" }}>AI</span>
-            <span style={{ color: "#1E3A73" }}>Code </span>
-            <span style={{ color: "#1E3A73" }}>Studio</span>
+            <span style={{ color: "#8B00FF" }}>GlassCode</span>
           </a>
 
           {/* Desktop nav */}
@@ -331,7 +328,7 @@ export default function Portfolio() {
               { num: "15+", label: "Technologies"       },
             ].map((s, i) => (
               <Reveal key={s.label} delay={i * 0.08} className="text-center">
-                <p className="text-4xl font-black bg-gradient-to-r from-[#FF7A1A] to-[#1E3A73] bg-clip-text text-transparent mb-1">{s.num}</p>
+                <p className="text-4xl font-black bg-gradient-to-r from-[#BF5AF2] to-[#8B00FF] bg-clip-text text-transparent mb-1">{s.num}</p>
                 <p className="text-[10px] text-gray-500 dark:text-gray-400 uppercase tracking-[0.15em] font-semibold">{s.label}</p>
               </Reveal>
             ))}
@@ -342,24 +339,25 @@ export default function Portfolio() {
         <section id="about" className="pt-20 pb-10 border-b border-gray-100 dark:border-gray-800 scroll-mt-20">
           <div className="max-w-3xl mx-auto px-6">
             <Reveal>
-              <SectionBadge>About Nova AICode Studio</SectionBadge>
+              <SectionBadge>About GlassCode</SectionBadge>
               <h2 className="text-4xl md:text-5xl font-black text-gray-900 dark:text-gray-100 leading-[1.1] mb-6">
                 We build digital products<br />
-                <span className="bg-gradient-to-r from-[#FF7A1A] to-[#1E3A73] bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-[#BF5AF2] to-[#8B00FF] bg-clip-text text-transparent">
                   that actually perform.
                 </span>
               </h2>
               <p className="text-gray-500 dark:text-gray-400 leading-relaxed mb-4 text-[15px]">
-                Nova AICode Studio is a full-service creative tech agency delivering high-performance web applications,
+                GlassCode is a full-service creative tech agency delivering high-performance web applications,
                 AI-powered products, e-commerce solutions, SEO strategies, and creative digital content — all led by{" "}
-                <span className="text-gray-900 dark:text-gray-100 font-semibold">Rajat Gupta</span>.
+                <span className="text-gray-900 dark:text-gray-100 font-semibold">Japesh Jhatta</span> and{" "}
+                <span className="text-gray-900 dark:text-gray-100 font-semibold">Chetna Sharma</span>.
               </p>
               <p className="text-gray-600 dark:text-gray-400 leading-relaxed mb-8 text-sm">
                 Whether you need a high-performance web app, an AI-powered product, or a complete digital presence —
                 we deliver end-to-end, on time and on brief.
               </p>
               <a href="#contact"
-                className="inline-flex items-center gap-1.5 text-xs text-[#FF7A1A] hover:text-[#FF7A1A]/80 font-semibold transition-colors">
+                className="inline-flex items-center gap-1.5 text-xs text-[#BF5AF2] hover:text-[#BF5AF2]/80 font-semibold transition-colors">
                 Let&apos;s talk <ArrowRight size={12} />
               </a>
             </Reveal>
@@ -387,10 +385,10 @@ export default function Portfolio() {
               {SERVICES.map((s, i) => (
                 <Reveal key={s.title} delay={i * 0.04}>
                   <TiltCard tiltLimit={8} scale={1.03} effect="gravitate"
-                    className="group flex flex-col items-center text-center bg-white dark:bg-gray-800/60 border border-gray-200 dark:border-gray-700 rounded-2xl p-5 hover:border-[#1E3A73]/25 dark:hover:border-[#1E3A73]/40 hover:bg-blue-50/50 dark:hover:bg-blue-950/20 transition-colors duration-300 h-full">
+                    className="group flex flex-col items-center text-center bg-white dark:bg-gray-800/60 border border-gray-200 dark:border-gray-700 rounded-2xl p-5 hover:border-[#8B00FF]/25 dark:hover:border-[#8B00FF]/40 hover:bg-violet-50/50 dark:hover:bg-violet-950/20 transition-colors duration-300 h-full">
                     {/* Icon */}
-                    <div className="flex items-center justify-center w-14 h-14 rounded-2xl border border-gray-200 dark:border-gray-600 bg-gray-50 dark:bg-gray-700/40 mb-4 group-hover:border-[#1E3A73]/20 transition-colors shrink-0">
-                      <s.icon size={22} className="text-[#1E3A73] dark:text-blue-400" />
+                    <div className="flex items-center justify-center w-14 h-14 rounded-2xl border border-gray-200 dark:border-gray-600 bg-gray-50 dark:bg-gray-700/40 mb-4 group-hover:border-[#8B00FF]/20 transition-colors shrink-0">
+                      <s.icon size={22} className="text-[#8B00FF] dark:text-violet-400" />
                     </div>
                     <h3 className="font-black text-gray-900 dark:text-gray-100 text-[13px] mb-1.5 leading-snug">{s.title}</h3>
                     <p className="text-[10px] text-gray-500 dark:text-gray-400 leading-relaxed mb-3 flex-1">{s.description}</p>
@@ -448,7 +446,7 @@ export default function Portfolio() {
                           <span>·</span>
                           <span>{post.readTime}</span>
                         </div>
-                        <h3 className="font-black text-gray-900 dark:text-gray-100 text-[15px] leading-snug mb-2 group-hover:text-[#1E3A73] dark:group-hover:text-[#6b9ef5] transition-colors flex-1">
+                        <h3 className="font-black text-gray-900 dark:text-gray-100 text-[15px] leading-snug mb-2 group-hover:text-[#8B00FF] dark:group-hover:text-[#BF5AF2] transition-colors flex-1">
                           {post.title}
                         </h3>
                         <p className="text-[11px] text-gray-500 dark:text-gray-400 leading-relaxed mb-4">{post.description}</p>
@@ -489,7 +487,7 @@ export default function Portfolio() {
                 description="Open for full-stack projects, AI integration, e-commerce, and creative digital work. I respond within 24 hours."
                 contactInfo={[
                   { icon: Mail,   label: "Email",    value: "contact@nova-aicode.studio" },
-                  { icon: Globe,  label: "Studio",   value: "Nova AICode Studio"          },
+                  { icon: Globe,  label: "Studio",   value: "GlassCode"          },
                   { icon: MapPin, label: "Location", value: "India — Worldwide Remote"    },
                   { icon: Phone,  label: "Response", value: "Within 24 hours"             },
                 ]}
@@ -517,11 +515,7 @@ export default function Portfolio() {
               {/* Brand */}
               <div className="md:col-span-1">
                 <div className="flex items-center gap-2.5 mb-5">
-                  <img src="/logo.png" alt="Nova AI Logo" className="w-8 h-8 rounded-lg object-cover" />
-                  <div>
-                    <p className="text-[11px] font-black tracking-widest text-white leading-none">NOVA</p>
-                    <p className="text-[8px] tracking-[0.25em] text-gray-400 leading-none uppercase mt-0.5">AICode Studio</p>
-                  </div>
+                  <span className="text-[11px] font-black tracking-widest text-white leading-none">GLASSCODE</span>
                 </div>
                 <p className="text-sm text-gray-400 leading-relaxed">
                   Full-stack · AI · Creative digital services, worldwide.
@@ -567,7 +561,7 @@ export default function Portfolio() {
             </div>
 
             <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3">
-              <p className="text-xs text-gray-500">© 2026 Nova AICode Studio · All rights reserved · Rajat Gupta</p>
+              <p className="text-xs text-gray-500">© 2026 GlassCode · All rights reserved · Japesh Jhatta & Chetna Sharma</p>
               <p className="text-[9px] text-gray-600 uppercase tracking-[0.25em] font-bold">Full-Stack · AI · Creative</p>
             </div>
           </div>
