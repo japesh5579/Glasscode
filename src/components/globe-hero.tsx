@@ -264,45 +264,64 @@ function GlobeScene() {
   )
 }
 
-// ── Role cycler ───────────────────────────────────────────────────────────────
-const ROLES = [
-  "MERN Stack Developer",
-  "MEAN Stack Developer",
-  "Full-Stack Developer",
-  "AI Integration Expert",
-  "Next.js Developer",
-  "Shopify Developer",
-  "React Developer",
+// ── Duo pair cycler ───────────────────────────────────────────────────────────
+const DUOS = [
+  { a: "Dumbledore", b: "Harry Potter" },
+  { a: "Doraemon",   b: "Nobita"       },
+  { a: "future",   b: "business"  },
+  { a: "solution", b: "challenge" },
 ]
 
-function RoleCycler() {
+function DuoTagline() {
   const [index, setIndex] = useState(0)
 
   useEffect(() => {
-    const id = setInterval(() => setIndex(i => (i + 1) % ROLES.length), 2200)
+    const id = setInterval(() => setIndex(i => (i + 1) % DUOS.length), 3000)
     return () => clearInterval(id)
   }, [])
 
+  const { a, b } = DUOS[index]
+
   return (
-    <div className="flex items-center gap-3 justify-center lg:justify-start pt-1">
-      <span className="w-1.5 h-1.5 rounded-full bg-violet-400 animate-pulse shrink-0" />
-      <div className="relative h-6 overflow-hidden">
-        <AnimatePresence mode="wait">
-          <motion.span
-            key={index}
-            initial={{ y: 20, opacity: 0 }}
-            animate={{ y: 0,  opacity: 1 }}
-            exit={{    y: -20, opacity: 0 }}
-            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-            className="block text-sm font-bold bg-gradient-to-r from-violet-500 to-violet-700 bg-clip-text text-transparent whitespace-nowrap"
-          >
-            {ROLES[index]}
-          </motion.span>
-        </AnimatePresence>
-      </div>
+    <div className="flex flex-col gap-0.5 text-center lg:text-left">
+      <p className="text-[clamp(1rem,2.2vw,1.25rem)] font-bold text-gray-900 dark:text-white leading-snug">
+        Let us be the{" "}
+        <span className="inline-flex items-center relative" style={{ minWidth: "7ch" }}>
+          <AnimatePresence mode="wait">
+            <motion.span
+              key={`a-${index}`}
+              initial={{ y: 14, opacity: 0 }}
+              animate={{ y: 0,  opacity: 1 }}
+              exit={{    y: -14, opacity: 0 }}
+              transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+              className="text-[#8B00FF] whitespace-nowrap"
+            >
+              {a}
+            </motion.span>
+          </AnimatePresence>
+        </span>
+      </p>
+      <p className="text-[clamp(1rem,2.2vw,1.25rem)] font-bold text-gray-900 dark:text-white leading-snug">
+        to your{" "}
+        <span className="inline-flex items-center relative" style={{ minWidth: "8ch" }}>
+          <AnimatePresence mode="wait">
+            <motion.span
+              key={`b-${index}`}
+              initial={{ y: 14, opacity: 0 }}
+              animate={{ y: 0,  opacity: 1 }}
+              exit={{    y: -14, opacity: 0 }}
+              transition={{ duration: 0.32, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
+              className="text-[#8B00FF] whitespace-nowrap"
+            >
+              {b}
+            </motion.span>
+          </AnimatePresence>
+        </span>
+      </p>
     </div>
   )
 }
+
 
 // ── Hero section ──────────────────────────────────────────────────────────────
 export default function GlobeHero() {
@@ -337,10 +356,10 @@ export default function GlobeHero() {
           </div>
 
           <motion.div
-            initial={{ opacity: 0 }} animate={{ opacity: 1 }}
-            transition={{ delay: 0.6 }}
+            initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.7 }}
           >
-            <RoleCycler />
+            <DuoTagline />
           </motion.div>
 
           <motion.div
