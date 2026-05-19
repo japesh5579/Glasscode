@@ -1,28 +1,43 @@
 "use client";
 
-import { useRef, useState, useEffect } from "react";
-import { motion, useInView, AnimatePresence } from "framer-motion";
-import {
-  Code2, Server, Database, Cloud, ShoppingBag, BarChart2,
-  Palette, Mail, BrainCircuit,
-  CheckCircle2, Tv, Clapperboard, Film, MonitorSmartphone,
-  Globe, Star, ArrowRight, Menu, X,
-  Sparkles, ChevronDown, Phone, MapPin,
-} from "lucide-react";
-import type { LucideIcon } from "lucide-react";
-import IntroAnimation from "@/components/ui/scroll-morph-hero";
-import GlobeHero from "@/components/globe-hero";
 import { ContactCard } from "@/components/contact-card";
-import { TiltCard } from "@/components/ui/tilt-card";
-import PricingSection from "@/components/ui/pricing-section";
+import GlobeHero from "@/components/globe-hero";
 import TestimonialsMarquee from "@/components/team";
-import PortfolioGallery from "@/components/ui/portfolio-gallery";
-import { PersonalLanding } from "@/components/ui/personal-landing";
+import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/ui/curtain-theme-toggle";
 import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
+import { PersonalLanding } from "@/components/ui/personal-landing";
+import PortfolioGallery from "@/components/ui/portfolio-gallery";
+import PricingSection from "@/components/ui/pricing-section";
 import { Textarea } from "@/components/ui/textarea";
+import { TiltCard } from "@/components/ui/tilt-card";
+import { AnimatePresence, motion, useInView } from "framer-motion";
+import type { LucideIcon } from "lucide-react";
+import {
+  ArrowRight,
+  BarChart2,
+  BrainCircuit,
+  CheckCircle2,
+  Clapperboard,
+  Cloud,
+  Code2,
+  Database,
+  Film,
+  Globe,
+  Mail,
+  MapPin,
+  Menu,
+  MonitorSmartphone,
+  Palette,
+  Phone,
+  Server,
+  ShoppingBag,
+  Star,
+  Tv,
+  X
+} from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 
 // ─── Reveal ───────────────────────────────────────────────
 function Reveal({ children, delay = 0, className = "", from = "bottom" }: {
@@ -118,14 +133,10 @@ function ContactForm() {
     setSending(true);
     setSendError(false);
     try {
-      const res = await fetch("https://api.web3forms.com/submit", {
+      const res = await fetch("/api/contact", {
         method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          access_key: process.env.NEXT_PUBLIC_WEB3FORMS_KEY,
-          subject: "New Enquiry — GlassCode",
-          from_name: "Nova Portfolio",
-          to: "japeshjhatta@gmail.com",
           name: form.name,
           email: form.email,
           phone: form.phone,
@@ -211,28 +222,28 @@ const SERVICES = [
 const BLOG_POSTS = [
   {
     slug: "ai-dashboard-nextjs",
-    title: "How I Built a Real-Time AI Dashboard with Next.js 14",
+    title: "How We Built a Full-Stack AI SaaS for an Indian Startup in 6 Weeks",
     date: "2025-04-12",
-    description: "A deep dive into building a production AI dashboard with streaming responses, role-based access, and sub-50ms latency on Vercel Edge.",
-    tags: ["Next.js", "OpenAI", "TypeScript"],
+    description: "From a WhatsApp voice note idea to a live product with 500+ users — the exact stack, decisions, and shortcuts that made it possible.",
+    tags: ["Next.js", "AI", "SaaS", "India"],
     readTime: "8 min read",
     cover: "https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=700&q=80",
   },
   {
     slug: "shopify-vs-woocommerce-2025",
-    title: "Shopify vs WooCommerce in 2025: A Developer's Honest Take",
+    title: "Shopify vs WooCommerce for Indian Businesses in 2025: The Real Answer",
     date: "2025-03-28",
-    description: "After migrating 10+ stores both ways, here's the unfiltered truth about which platform wins — and when.",
-    tags: ["Shopify", "E-Commerce", "WooCommerce"],
+    description: "After building 20+ Indian e-commerce stores, here's the honest breakdown — including INR pricing, GST integration, and what actually converts in India.",
+    tags: ["Shopify", "E-Commerce", "India"],
     readTime: "6 min read",
     cover: "https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=700&q=80",
   },
   {
     slug: "youtube-growth-0-to-50k",
-    title: "0 to 50K: The YouTube Growth Strategy That Actually Worked",
+    title: "How We Grew a Hindi Tech YouTube Channel from 0 to 68K in 7 Months",
     date: "2025-03-10",
-    description: "The exact content calendar, thumbnail formula, and SEO strategy that grew a tech channel from zero to 50,000 subscribers in 8 months.",
-    tags: ["YouTube", "SEO", "Content Strategy"],
+    description: "The exact content strategy, thumbnail formula, and posting system we used for a Mumbai tech creator — what works specifically for Indian YouTube.",
+    tags: ["YouTube", "SEO", "India"],
     readTime: "7 min read",
     cover: "https://images.unsplash.com/photo-1611162616475-46b635cb6868?w=700&q=80",
   },
@@ -362,7 +373,6 @@ export default function Portfolio() {
               </a>
             </Reveal>
           </div>
-
         </section>
 
         {/* ── Stack + Services (combined) ─────────────────── */}
@@ -508,62 +518,98 @@ export default function Portfolio() {
         <PersonalLanding />
 
         {/* ── Footer ─────────────────────────────────────── */}
-        <footer className="bg-gray-900 border-t border-white/[0.06]">
-          <div className="max-w-7xl mx-auto px-6 pt-16 pb-8">
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-10 pb-12 border-b border-white/[0.05]">
+        <footer className="relative bg-gray-950 border-t border-white/[0.06] overflow-hidden">
+
+          {/* Glow */}
+          <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[600px] h-[200px] bg-[#8B00FF]/20 blur-[100px] pointer-events-none" />
+
+          <div className="relative max-w-7xl mx-auto px-6 pt-16 pb-8">
+
+            {/* Top CTA */}
+            <div className="text-center mb-14">
+              <p className="text-3xl md:text-4xl font-black text-white mb-3">
+                Ready to build something{" "}
+                <span className="bg-gradient-to-r from-[#BF5AF2] to-[#8B00FF] bg-clip-text text-transparent">
+                  great?
+                </span>
+              </p>
+              <p className="text-gray-400 text-sm mb-6">Let&apos;s turn your idea into a real product.</p>
+              <a href="#contact"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-[#BF5AF2] to-[#8B00FF] text-white text-sm font-black hover:opacity-90 transition-opacity shadow-lg shadow-[#8B00FF]/20">
+                Start a Project →
+              </a>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-10 pb-12 border-b border-white/[0.06]">
 
               {/* Brand */}
               <div className="md:col-span-1">
-                <div className="flex items-center gap-2.5 mb-5">
-                  <span className="text-[11px] font-black tracking-widest text-white leading-none">GLASSCODE</span>
+                <div className="mb-4">
+                  <span className="text-lg font-black tracking-widest text-white">GLASSCODE</span>
+                  <div className="w-8 h-0.5 bg-gradient-to-r from-[#BF5AF2] to-[#8B00FF] mt-2 rounded-full" />
                 </div>
-                <p className="text-sm text-gray-400 leading-relaxed">
+                <p className="text-sm text-gray-400 leading-relaxed mb-5">
                   Full-stack · AI · Creative digital services, worldwide.
                 </p>
+                <div className="flex gap-3">
+                  <a href="https://github.com/japesh5579" target="_blank" rel="noopener noreferrer"
+                    className="w-8 h-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-gray-400 hover:text-white hover:border-[#8B00FF]/40 transition-colors">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+                  </a>
+                  <a href="mailto:glasscode222@gmail.com"
+                    className="w-8 h-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-gray-400 hover:text-white hover:border-[#8B00FF]/40 transition-colors">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 7L2 7"/></svg>
+                  </a>
+                </div>
               </div>
 
               {/* Navigation */}
               <div>
-                <p className="text-[9px] font-black text-gray-500 uppercase tracking-[0.25em] mb-5">Navigation</p>
+                <p className="text-[10px] font-black text-[#BF5AF2] uppercase tracking-[0.25em] mb-5">Navigation</p>
                 <div className="space-y-3">
                   {[
-                    { label: "About",    href: "#about"    },
-                    { label: "Services", href: "#services" },
-                    { label: "Portfolio",  href: "#portfolio" },
-                    { label: "Pricing",    href: "#pricing"   },
-                    { label: "Contact",    href: "#contact"   },
+                    { label: "About",     href: "#about"     },
+                    { label: "Services",  href: "#services"  },
+                    { label: "Portfolio", href: "#portfolio" },
+                    { label: "Pricing",   href: "#pricing"   },
+                    { label: "Contact",   href: "#contact"   },
                   ].map(t => (
                     <a key={t.label} href={t.href}
-                      className="block text-sm text-gray-400 hover:text-gray-300 transition-colors">{t.label}</a>
+                      className="block text-sm text-gray-400 hover:text-white hover:translate-x-1 transition-all duration-200">{t.label}</a>
                   ))}
                 </div>
               </div>
 
               {/* Services */}
               <div>
-                <p className="text-[9px] font-black text-gray-500 uppercase tracking-[0.25em] mb-5">Services</p>
+                <p className="text-[10px] font-black text-[#BF5AF2] uppercase tracking-[0.25em] mb-5">Services</p>
                 <div className="space-y-3">
                   {["Full-Stack Development", "AI Integration", "E-Commerce & CMS", "SEO Optimization", "Video Production", "Event Card Design"].map(t => (
-                    <p key={t} className="text-sm text-gray-400">{t}</p>
+                    <p key={t} className="text-sm text-gray-400 hover:text-white transition-colors cursor-default">{t}</p>
                   ))}
                 </div>
               </div>
 
               {/* Tech */}
               <div>
-                <p className="text-[9px] font-black text-gray-500 uppercase tracking-[0.25em] mb-5">Tech Stack</p>
-                <div className="space-y-3">
-                  {["React · Next.js · Vue · Nuxt", "Node · Express · NestJS", "MongoDB · PostgreSQL", "AWS · Shopify · WordPress", "OpenAI · LangChain · Runway"].map(t => (
-                    <p key={t} className="text-sm text-gray-400">{t}</p>
+                <p className="text-[10px] font-black text-[#BF5AF2] uppercase tracking-[0.25em] mb-5">Tech Stack</p>
+                <div className="flex flex-wrap gap-2">
+                  {["React", "Next.js", "Vue", "Node.js", "Python", "MongoDB", "PostgreSQL", "AWS", "Shopify", "OpenAI", "LangChain", "TailwindCSS"].map(t => (
+                    <span key={t} className="px-2 py-1 text-[10px] rounded-md bg-white/5 border border-white/10 text-gray-400 font-semibold hover:border-[#8B00FF]/30 hover:text-white transition-colors cursor-default">{t}</span>
                   ))}
                 </div>
               </div>
             </div>
 
+            {/* Bottom */}
             <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3">
               <p className="text-xs text-gray-500">© 2026 GlassCode · All rights reserved · Japesh Jhatta & Chetna Sharma</p>
-              <p className="text-[9px] text-gray-600 uppercase tracking-[0.25em] font-bold">Full-Stack · AI · Creative</p>
+              <div className="flex items-center gap-2">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                <p className="text-xs text-gray-500">Available for new projects</p>
+              </div>
             </div>
+
           </div>
         </footer>
 

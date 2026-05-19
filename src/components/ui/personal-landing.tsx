@@ -1,164 +1,103 @@
 "use client"
 
-import React, { useRef, useState } from "react"
-import { twMerge } from "tailwind-merge"
-import { Video } from "lucide-react"
-import { SiGithub, SiYoutube } from "react-icons/si"
+import { Mail } from "lucide-react"
+import React from "react"
+import { SiGithub } from "react-icons/si"
 
-const HeroSection: React.FC = () => (
+const FoundersSection: React.FC = () => (
   <section className="w-full flex flex-col items-center text-center gap-6">
-    <div className="relative mb-2">
-      <span className="absolute inset-0 rounded-full bg-gradient-to-tr from-[#8B00FF] via-violet-400 to-[#6600CC] opacity-60 blur-lg animate-glow" />
-      <img
-        src="https://api.dicebear.com/8.x/lorelei-neutral/svg?seed=Japesh"
-        alt="Japesh Jhatta"
-        className="relative size-32 rounded-full border-4 border-zinc-800 shadow-xl z-10"
-      />
+    <div className="flex justify-center gap-4 mb-2">
+      <div className="relative">
+        <span className="absolute inset-0 rounded-full bg-gradient-to-tr from-[#8B00FF] via-violet-400 to-[#6600CC] opacity-60 blur-lg" />
+        <img
+          src="https://api.dicebear.com/8.x/lorelei-neutral/svg?seed=Japesh"
+          alt="Japesh Jhatta"
+          className="relative size-24 rounded-full border-4 border-zinc-800 shadow-xl z-10"
+        />
+      </div>
+      <div className="relative">
+        <span className="absolute inset-0 rounded-full bg-gradient-to-tr from-[#8B00FF] via-violet-400 to-[#6600CC] opacity-60 blur-lg" />
+        <img
+          src="https://api.dicebear.com/8.x/lorelei-neutral/svg?seed=Chetna"
+          alt="Chetna Sharma"
+          className="relative size-24 rounded-full border-4 border-zinc-800 shadow-xl z-10"
+        />
+      </div>
     </div>
-    <h1 className="text-5xl md:text-6xl font-extrabold leading-tight tracking-tight drop-shadow-lg">
-      Hi, We&apos;re Japesh Jhatta & Chetna Sharma
+    <h1 className="text-4xl md:text-5xl font-extrabold leading-tight tracking-tight drop-shadow-lg">
+      Hi, We&apos;re the<br />
+      <span className="bg-gradient-to-r from-[#BF5AF2] to-[#8B00FF] bg-clip-text text-transparent">
+        Founders of GlassCode
+      </span>
     </h1>
-    <p className="text-xl md:text-2xl text-zinc-300 max-w-lg mx-auto font-normal">
-      Founders of GlassCode — we build full-stack apps, AI products, and creative digital experiences.
+    <p className="text-lg text-zinc-300 max-w-lg mx-auto">
+      We build full-stack apps, AI products, and creative digital experiences.
     </p>
   </section>
 )
 
-interface SocialLink {
-  href: string
-  label: string
-  icon: React.ReactNode
-  bg: string
-  text: string
-}
-
-const socialLinks: SocialLink[] = [
-  {
-    href: "#",
-    label: "YouTube",
-    icon: <SiYoutube size={26} />,
-    bg: "bg-red-500",
-    text: "text-white",
-  },
-  {
-    href: "#",
-    label: "GitHub",
-    icon: <SiGithub size={26} />,
-    bg: "bg-zinc-800",
-    text: "text-white",
-  },
-  {
-    href: "#",
-    label: "Self Intro",
-    icon: <Video size={26} />,
-    bg: "bg-zinc-50",
-    text: "text-zinc-900",
-  },
-]
-
-const SocialsBlock: React.FC = () => (
-  <div className="flex flex-wrap justify-center gap-4 w-full">
-    {socialLinks.map(link => (
-      <a
-        key={link.label}
-        href={link.href}
-        aria-label={link.label}
-        className={twMerge(
-          "flex items-center gap-2 rounded-full border border-zinc-700 px-7 py-3 text-base font-semibold shadow-lg transition-all duration-200 hover:scale-105 hover:shadow-xl hover:border-violet-400 focus:outline-none focus:ring-2 focus:ring-violet-300",
-          link.bg,
-          link.text
-        )}
-        style={{ minWidth: 140, minHeight: 52 }}
-      >
-        {link.icon}
-        <span>{link.label}</span>
-      </a>
-    ))}
-  </div>
-)
-
-const AboutBlock: React.FC = () => (
-  <div className="w-full rounded-2xl border border-zinc-800 bg-zinc-950/80 p-7 shadow-lg text-center">
-    <p className="text-lg md:text-xl text-zinc-200 font-normal leading-relaxed">
-      5+ years delivering full-stack projects, AI integrations, and e-commerce solutions for clients worldwide.<br />
-      Always building. Always shipping. Always owning the outcome.
-    </p>
-  </div>
-)
-
-const ConnectSection: React.FC = () => {
-  const [message, setMessage] = useState("")
-  const [showToast, setShowToast] = useState(false)
-  const [error, setError] = useState("")
-  const inputRef = useRef<HTMLInputElement>(null)
-
-  const validate = (msg: string) => {
-    if (!msg.trim()) return "Message cannot be empty."
-    if (msg.trim().length < 3) return "Message must be at least 3 characters."
-    if (msg.length > 200) return "Message cannot exceed 200 characters."
-    return ""
-  }
-
-  const handleSend = (e: React.FormEvent) => {
-    e.preventDefault()
-    const err = validate(message)
-    if (err) { setError(err); return }
-    setShowToast(true)
-    setMessage("")
-    setError("")
-    if (inputRef.current) inputRef.current.blur()
-    setTimeout(() => setShowToast(false), 2000)
-  }
-
-  return (
-    <section className="w-full flex flex-col items-center text-center gap-4 mt-4 relative">
-      {showToast && (
-        <div className="fixed top-6 right-6 z-50 bg-green-600 text-white px-6 py-3 rounded-xl shadow-lg font-semibold text-base animate-fade-in">
-          Message sent!
+const FounderCards: React.FC = () => (
+  <div className="grid grid-cols-1 md:grid-cols-2 gap-5 w-full">
+    {/* Japesh */}
+    <div className="rounded-2xl border border-zinc-800 bg-zinc-950/80 p-6 text-left hover:border-violet-500/40 transition-colors duration-300">
+      <div className="flex items-center gap-3 mb-3">
+        <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#BF5AF2] to-[#8B00FF] flex items-center justify-center text-white font-black text-lg shrink-0">
+          J
         </div>
-      )}
-      <p className="text-lg text-zinc-400 max-w-md mx-auto">
-        Interested in collaborating or just want to say hi? Drop a message below.
+        <div>
+          <h3 className="font-black text-white text-base">Japesh Jhatta</h3>
+          <p className="text-[11px] text-violet-400 font-semibold">Co-Founder · Full-Stack & AI</p>
+        </div>
+      </div>
+      <p className="text-sm text-zinc-400 leading-relaxed mb-4">
+        Full-stack developer and AI integration specialist. Builds high-performance web apps, SaaS products, and AI-powered tools.
       </p>
-      <form onSubmit={handleSend} className="flex w-full max-w-md gap-2 items-center justify-center">
-        <input
-          ref={inputRef}
-          type="text"
-          value={message}
-          onChange={e => { setMessage(e.target.value); if (error) setError("") }}
-          placeholder="Type your message..."
-          maxLength={201}
-          className={twMerge(
-            "flex-1 rounded-full border px-5 py-3 text-base text-zinc-100 placeholder-zinc-500 transition-colors focus:outline-none shadow",
-            error
-              ? "border-red-500 bg-zinc-900 focus:border-red-500"
-              : "border-zinc-700 bg-zinc-900 focus:border-violet-400"
-          )}
-        />
-        <button
-          type="submit"
-          disabled={!message.trim()}
-          className={twMerge(
-            "inline-flex items-center gap-2 rounded-full bg-[#8B00FF] px-7 py-3 text-base font-semibold text-white shadow-lg hover:bg-[#8B00FF]/90 focus:outline-none focus:ring-2 focus:ring-violet-300 transition-all",
-            message.trim() ? "hover:scale-105 hover:shadow-xl cursor-pointer opacity-100" : "opacity-50 cursor-not-allowed"
-          )}
-        >
-          Send
-        </button>
-      </form>
-      {error && <p className="text-red-400 text-sm font-medium">{error}</p>}
-    </section>
-  )
-}
+      <div className="flex flex-wrap gap-2">
+        <a href="https://github.com/japesh5579" target="_blank" rel="noopener noreferrer"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-zinc-800 text-white text-[11px] font-bold hover:bg-zinc-700 transition-colors">
+          <SiGithub size={12} /> GitHub
+        </a>
+        <a href="mailto:japeshjhatta@gmail.com"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#8B00FF]/15 border border-[#8B00FF]/30 text-violet-400 text-[11px] font-bold hover:opacity-80 transition-opacity">
+          <Mail size={11} /> japeshjhatta@gmail.com
+        </a>
+      </div>
+    </div>
+
+    {/* Chetna */}
+    <div className="rounded-2xl border border-zinc-800 bg-zinc-950/80 p-6 text-left hover:border-violet-500/40 transition-colors duration-300">
+      <div className="flex items-center gap-3 mb-3">
+        <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#BF5AF2] to-[#8B00FF] flex items-center justify-center text-white font-black text-lg shrink-0">
+          C
+        </div>
+        <div>
+          <h3 className="font-black text-white text-base">Chetna Sharma</h3>
+          <p className="text-[11px] text-violet-400 font-semibold">Co-Founder · AI & ML Engineer</p>
+        </div>
+      </div>
+      <p className="text-sm text-zinc-400 leading-relaxed mb-4">
+        AI and ML engineer specializing in NLP, computer vision, and intelligent systems. Builds research-driven AI products at GlassCode.
+      </p>
+      <div className="flex flex-wrap gap-2">
+        <a href="https://github.com/Chetnasha" target="_blank" rel="noopener noreferrer"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-zinc-800 text-white text-[11px] font-bold hover:bg-zinc-700 transition-colors">
+          <SiGithub size={12} /> GitHub
+        </a>
+        <a href="mailto:chetna0440@gmail.com"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#8B00FF]/15 border border-[#8B00FF]/30 text-violet-400 text-[11px] font-bold hover:opacity-80 transition-opacity">
+          <Mail size={11} /> chetna0440@gmail.com
+        </a>
+      </div>
+    </div>
+  </div>
+)
 
 export const PersonalLanding: React.FC = () => (
   <div className="w-full flex items-center justify-center bg-gradient-to-br from-zinc-900 via-zinc-950 to-zinc-900 px-6 py-20 text-zinc-50 relative overflow-hidden">
-    <div className="absolute -top-32 -left-32 w-[500px] h-[500px] bg-gradient-to-tr from-[#8B00FF] via-violet-400 to-violet-600 opacity-15 rounded-full blur-3xl animate-pulse-slow pointer-events-none" />
+    <div className="absolute -top-32 -left-32 w-[500px] h-[500px] bg-gradient-to-tr from-[#8B00FF] via-violet-400 to-violet-600 opacity-15 rounded-full blur-3xl pointer-events-none" />
     <div className="w-full max-w-2xl flex flex-col items-center gap-12 z-10">
-      <HeroSection />
-      <AboutBlock />
-      <SocialsBlock />
-      <ConnectSection />
+      <FoundersSection />
+      <FounderCards />
     </div>
   </div>
 )

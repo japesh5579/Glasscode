@@ -1,8 +1,8 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { X, Send, Bot, User, Loader2, MessageCircle } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
+import { Bot, Loader2, MessageCircle, Send, User, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 
 interface Message {
   role: "user" | "assistant";
@@ -11,7 +11,7 @@ interface Message {
 
 const WELCOME: Message = {
   role: "assistant",
-  content: "Hi! I'm Nova, your AI assistant. Ask me anything about our services, tech stack, or how we can help your project. 👋",
+  content: "Hi! I'm GlassCode, your AI assistant. Ask me anything about our services, tech stack, or how we can help your project. 👋",
 };
 
 export default function ChatWidget() {

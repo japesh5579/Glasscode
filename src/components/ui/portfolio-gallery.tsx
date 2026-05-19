@@ -1,8 +1,8 @@
 "use client";
 
-import { useState } from "react";
 import { TiltCard } from "@/components/ui/tilt-card";
-import { X, ExternalLink, GitBranch } from "lucide-react";
+import { ExternalLink, GitBranch, X } from "lucide-react";
+import { useState } from "react";
 
 const CATEGORIES = ["All", "Web Apps", "AI Projects", "E-Commerce", "Creative"] as const;
 type Category = typeof CATEGORIES[number];
@@ -82,6 +82,42 @@ const PROJECTS: Project[] = [
     accent: "from-violet-500/10 to-fuchsia-500/5",
     dot: "bg-violet-400",
     github: "https://github.com/japesh5579/Project-Drishti",
+  },
+  {
+    id: 21,
+    title: "Railway Track Defect Detector",
+    category: "AI Projects",
+    description: "AI-based acoustic wave system that detects railway track cracks, fractures and wear in real-time — reducing derailments by 35%.",
+    longDesc: "An AI-powered acoustic monitoring system mounted on trains to detect track defects like cracks, fractures, and broken sleepers. The Master Module uses Raspberry Pi running TinyML models to analyze frequency data from Piezoelectric sensors. A trackside Child Module uses ESP-CAM for visual defect detection and relays data via LoRa. AI algorithms detect frequency anomalies in real-time and instantly alert train supervisors and station admins via a dual user interface. Built with TensorFlow Lite for edge inference, Firebase for backend, and MongoDB for data storage. Reduces derailments by 35% and automates track inspection at scale.",
+    tags: ["TinyML", "TensorFlow Lite", "Raspberry Pi", "LoRa", "Firebase", "MongoDB", "ESP-CAM", "Python"],
+    image: "https://images.unsplash.com/photo-1474487548417-781cb71495f3?w=700&q=80",
+    accent: "from-orange-500/10 to-red-500/5",
+    dot: "bg-orange-400",
+    github: "https://github.com/Chetnasha/Railwaytraincrackdetector",
+  },
+  {
+    id: 22,
+    title: "AIFORAI – AutoDev AI Framework",
+    category: "AI Projects",
+    description: "Multi-agent AI framework that autonomously plans, assigns and executes development tasks using LLMs.",
+    longDesc: "AIFORAI is an AI-powered automated development framework built on a multi-agent architecture. A Main Controller routes user input to a Task Manager, which dynamically assigns tasks to specialized AI agents. Each agent communicates with an LLM via a dedicated wrapper layer — enabling autonomous task planning, reasoning, and execution. The architecture is fully modular: new agents and tasks can be added without touching core logic. Designed as a foundation for future autonomous developer tools and ideal for agentic AI research. Built with Python and designed to plug into OpenAI or any LLM API.",
+    tags: ["Python", "Multi-Agent AI", "LLM", "OpenAI API", "Agentic AI"],
+    image: "https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=700&q=80",
+    accent: "from-blue-500/10 to-cyan-500/5",
+    dot: "bg-blue-400",
+    github: "https://github.com/Chetnasha/AIFORAI",
+  },
+  {
+    id: 23,
+    title: "Stress Ease for Youth",
+    category: "AI Projects",
+    description: "AI mental wellness app that detects emotions and intent from text to deliver personalized, empathetic stress-relief guidance.",
+    longDesc: "Stress Ease is an AI-powered mental wellness system built for youth. It goes beyond generic chatbots by combining Sentiment Analysis (positive/negative/stressed) with Intent Detection (motivation, relaxation, emotional support) to craft deeply personalized LLM responses via prompt engineering. The pipeline: user text → sentiment analysis → intent detection → structured LLM prompt → empathetic response. A feedback loop enables continuous improvement over time. Built with Python using modular components for sentiment, intent, LLM handling, and a clean entry point. Future roadmap includes emotion intensity scoring, memory-based personalization, and a mobile interface.",
+    tags: ["Python", "NLP", "Sentiment Analysis", "LLM", "Prompt Engineering", "Mental Health AI"],
+    image: "https://images.unsplash.com/photo-1545205597-3d9d02c29597?w=700&q=80",
+    accent: "from-green-500/10 to-emerald-500/5",
+    dot: "bg-green-400",
+    github: "https://github.com/Chetnasha/stress_ease",
   },
   {
     id: 20,
